@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Nouvelle Candidature - QueenV{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <h2>Déposer une Candidature</h2>
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            <label for="position">Position recherchée</label>
+            <input type="text" id="position" name="position" placeholder="ex: Développeur Python" required>
+
+            <label for="company">Entreprise</label>
+            <input type="text" id="company" name="company" placeholder="ex: TechCorp" required>
+
+            <label for="message">Message au recruteur</label>
+            <textarea id="message" name="message" placeholder="Dites-nous pourquoi vous êtes intéressé..."></textarea>
+            <small style="color: #666;">Vous pouvez ajouter du texte libre pour expliquer votre motivation.</small>
+
+            <label for="cv">Télécharger un CV (PDF, DOC, DOCX, TXT)</label>
+            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx,.txt">
+
+            <button type="submit">Soumettre la Candidature</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

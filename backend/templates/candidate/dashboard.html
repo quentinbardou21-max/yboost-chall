@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Candidat - QueenV{% endblock %}
+
+{% block content %}
+<h2>Mes Candidatures</h2>
+
+{% if not applications %}
+    <div class="card">
+        <p>Vous n'avez pas encore de candidatures. <a href="{{ url_for('apply') }}">Créer une</a></p>
+    </div>
+{% else %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Entreprise</th>
+                <th>Position</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.company }}</td>
+                <td>{{ app.position }}</td>
+                <td>
+                    <span class="badge badge-{{ app.status }}">{{ app.status }}</span>
+                </td>
+                <td>{{ app.created_at.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    <a href="{{ url_for('view_application', app_id=app.id) }}">Voir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{{ url_for('apply') }}"><button>Nouvelle Candidature</button></a>
+</div>
+{% endblock %}

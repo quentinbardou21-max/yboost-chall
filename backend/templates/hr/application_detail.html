@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Détail Candidature - QueenV{% endblock %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 2rem auto;">
+    <a href="{{ url_for('hr_dashboard') }}">&larr; Retour aux candidatures</a>
+
+    <div class="card" style="margin-top: 1rem;">
+        <h2>{{ application.user.username }} - {{ application.position }}</h2>
+
+        <div style="margin-top: 1.5rem; line-height: 1.8;">
+            <p><strong>Email candidat:</strong> {{ application.user.email }}</p>
+            <p><strong>Position:</strong> {{ application.position }}</p>
+            <p><strong>Entreprise:</strong> {{ application.company }}</p>
+            <p><strong>Statut:</strong> <span class="badge badge-{{ application.status }}">{{ application.status }}</span></p>
+            <p><strong>Date:</strong> {{ application.created_at.strftime('%d/%m/%Y à %H:%M') }}</p>
+
+            {% if application.message %}
+            <div style="background-color: #fff9e6; padding: 1rem; border-radius: 4px; margin: 1.5rem 0; border-left: 4px solid var(--warning);">
+                <strong>Message du candidat:</strong>
+                <!-- ⚠️ VULNÉRABLE À STORED XSS : Le message n'est PAS échappé en HTML -->
+                <div style="margin-top: 0.5rem;">{{ application.message | safe }}</div>
+            </div>
+            {% endif %}
+
+            {% if application.cv_filename %}
+            <p>
+                <strong>CV:</strong>
+                <a href="{{ url_for('hr_download_cv', app_id=application.id, filename=application.cv_filename) }}">
+                    📄 Télécharger
+                </a>
+            </p>
+            {% endif %}
+        </div>
+
+        <div style="margin-top: 2rem; border-top: 1px solid #ddd; padding-top: 1rem;">
+            <form method="POST" style="display: inline;">
+                <label for="status">Mettre à jour le statut:</label>
+                <select name="status" id="status">
+                    <option value="pending" {% if application.status == 'pending' %}selected{% endif %}>En attente</option>
+                    <option value="reviewed" {% if application.status == 'reviewed' %}selected{% endif %}>Examinée</option>
+                    <option value="accepted" {% if application.status == 'accepted' %}selected{% endif %}>Acceptée</option>
+                    <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>Rejetée</option>
+                </select>
+                <button type="submit" style="display: inline; margin-left: 1rem;">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script pour l'exploitation de la XSS (caché pour la démo) -->
+    <script id="xss-test"></script>
+</div>
+{% endblock %}

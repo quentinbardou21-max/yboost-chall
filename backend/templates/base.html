@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}QueenV - Plateforme RH{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% if session.get('user_id') %}
+    <header>
+        <h1>👑 QueenV</h1>
+        <nav>
+            <span style="color: #ccc;">{{ session.get('username') }} ({{ session.get('role') }})</span>
+            {% if session.get('role') == 'candidate' %}
+                <a href="{{ url_for('candidate_dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('apply') }}">Nouvelle Candidature</a>
+            {% else %}
+                <a href="{{ url_for('hr_dashboard') }}">Candidatures</a>
+                <a href="{{ url_for('api_hr_employees') }}">API Employés</a>
+            {% endif %}
+            <a href="{{ url_for('logout') }}">Déconnexion</a>
+        </nav>
+    </header>
+    {% endif %}
+
+    <div class="container">
+        {% if session.get('_flashes') %}
+            {% for category, message in session.get('_flashes', []) %}
+                {% if category == 'success' %}
+                    <div class="alert alert-success">{{ message }}</div>
+                {% else %}
+                    <div class="alert alert-error">{{ message }}</div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>QueenV © 2024 - CTF Web Challenge</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard RH - QueenV{% endblock %}
+
+{% block content %}
+<h2>Candidatures en Attente</h2>
+
+{% if not applications %}
+    <div class="card">
+        <p>Aucune candidature.</p>
+    </div>
+{% else %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Candidat</th>
+                <th>Position</th>
+                <th>Entreprise</th>
+                <th>Statut</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.user.username }}</td>
+                <td>{{ app.position }}</td>
+                <td>{{ app.company }}</td>
+                <td>
+                    <span class="badge badge-{{ app.status }}">{{ app.status }}</span>
+                </td>
+                <td>{{ app.created_at.strftime('%d/%m/%Y') }}</td>
+                <td>
+                    <a href="{{ url_for('hr_view_application', app_id=app.id) }}">Ouvrir</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

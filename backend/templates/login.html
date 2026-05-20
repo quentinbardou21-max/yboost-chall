@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - QueenV{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 4rem auto;">
+    <div class="card">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Connexion</h2>
+        
+        {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+
+        {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="username">Nom d'utilisateur</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" style="margin-top: 2rem;">Se connecter</button>
+        </form>
+
+        <p style="text-align: center; margin-top: 1rem;">
+            Pas encore de compte ? <a href="{{ url_for('register') }}">S'enregistrer</a>
+        </p>
+
+        <hr style="margin: 1rem 0;">
+
+        <div style="font-size: 0.9rem; color: #666;">
+            <p><strong>Comptes de test :</strong></p>
+            <ul style="margin-left: 1rem;">
+                <li>RH: <code>rh</code> / <code>password123</code></li>
+                <li>Candidat: <code>alice</code> / <code>password123</code></li>
+                <li>Candidat: <code>bob</code> / <code>password123</code></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
