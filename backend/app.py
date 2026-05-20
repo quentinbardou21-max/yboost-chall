@@ -196,13 +196,15 @@ def view_application(app_id):
 def download_cv(app_id, filename):
     """
     Télécharger un CV depuis une candidature.
-    ⚠️ IDOR VULNÉRABILITÉ : Pas de vérification d'autorisation par application_id
+    Vérifie que l'utilisateur est bien propriétaire de la candidature.
     """
     user = User.query.get(session['user_id'])
     app_obj = Application.query.get_or_404(app_id)
     
-    # VULNÉRABLE : On ne vérifie que si le fichier existe, pas si c'est bien le CV de sa candidature
-    # Un candidat peut changer le app_id et télécharger n'importe quel CV
+    # Autorisation : uniquement le candidat propriétaire peut télécharger son CV
+    if user.role != 'candidate' or app_obj.user_id != user.id:
+        return redirect(url_for('candidate_dashboard'))
+
     if app_obj.cv_filename != filename:
         return redirect(url_for('candidate_dashboard'))
     
